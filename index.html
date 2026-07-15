@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>さんすうドリル</title>
+    <style>
+        /* 1年生が見やすいように全体を大きく、中央に配置します */
+        body {
+            text-align: center;
+            font-family: sans-serif;
+            margin-top: 50px;
+        }
+        .question-box {
+            font-size: 50px;
+            margin-bottom: 20px;
+        }
+        input {
+            font-size: 50px;
+            width: 100px;
+            text-align: center;
+        }
+        button {
+            font-size: 30px;
+            padding: 10px 30px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+        #result-message {
+            font-size: 60px;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>たしざん ドリル</h1>
+    
+    <!-- 問題を表示するエリア -->
+    <div class="question-box">
+        <span id="number1"></span> + <span id="number2"></span> = 
+        <input type="number" id="user-answer">
+    </div>
+
+    <!-- 答え合わせボタン -->
+    <button onclick="checkAnswer()">こたえあわせ</button>
+
+    <!-- 結果（マルかバツか）を表示するエリア -->
+    <p id="result-message"></p>
+
+    <script>
+        let n1, n2;
+
+        // 問題を作る機能
+        function makeQuestion() {
+            // 1から9までのランダムな数字を2つ作ります
+            n1 = Math.floor(Math.random() * 9) + 1;
+            n2 = Math.floor(Math.random() * 9) + 1;
+            
+            // 画面のHTMLに数字をセットします
+            document.getElementById('number1').innerText = n1;
+            document.getElementById('number2').innerText = n2;
+            
+            // 入力欄と結果のメッセージを空っぽにリセットします
+            document.getElementById('user-answer').value = "";
+            document.getElementById('result-message').innerText = "";
+        }
+
+        // 答え合わせをする機能
+        function checkAnswer() {
+            // ユーザーが入力した数字を取得します
+            let userAnswer = parseInt(document.getElementById('user-answer').value);
+            
+            // 入力した数字と、正解（n1 + n2）が同じかチェックします
+            if (userAnswer === (n1 + n2)) {
+                document.getElementById('result-message').innerText = "大せいかい！ ⭕️";
+                document.getElementById('result-message').style.color = "red";
+                // 2秒（2000ミリ秒）後に次の問題を出します
+                setTimeout(makeQuestion, 2000);
+            } else {
+                document.getElementById('result-message').innerText = "ざんねん！もういちど ❌";
+                document.getElementById('result-message').style.color = "blue";
+            }
+        }
+
+        // ページが開かれたときに、最初の問題を作ります
+        makeQuestion();
+    </script>
+
+</body>
+</html>
